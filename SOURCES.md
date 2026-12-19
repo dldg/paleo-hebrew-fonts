@@ -7,7 +7,8 @@ museums and publishers.
 
 The letters were compared against freely licensed images on Wikimedia Commons: the Siloam
 inscription (a photograph and the Palestine Exploration Fund plate from a squeeze, both public
-domain), Lachish
+domain, checked against Albert Socin's 1899 drawing), Lidzbarski's drawing of the Mesha Stele
+(public domain; Moabite, an older sister script, for comparison only), Lachish
 Letter III (a replica, public domain, and the original, Matson Collection, Library of Congress,
 public domain), Lachish Letter II (public domain drawing), Letter IV (Wellcome Collection,
 CC BY 4.0) and Arad ostracon 18 (Gary Todd, CC0).

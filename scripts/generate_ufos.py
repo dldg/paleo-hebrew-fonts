@@ -91,24 +91,26 @@ DOT = lambda cx, cy, r: ("dot", cx, cy, r)
 # lamed rises, kaf/mem/nun/pe/sade/qof/waw descend.
 LETTERS = {
     # name: (codepoint, [strokes])                                     zone
-    "alep":  (0x10900, [L((520, BODY), (100, 340), (520, 120)),         # short
-                        L((330, BODY), (330, -60))]),
+    "alep":  (0x10900, [L((150, BODY), (500, BODY + 15)),                # Siloam (PEF squeeze): an "F",
+                        L((210, 300), (470, 390)),                       # the bars meet the stem,
+                        L((210, BODY), (210, -170))]),                   # which drops below the line
     "bet":   (0x10901, [L((450, 210), (140, 390), (450, BODY), (450, -60), (435, -190), (300, -190), (190, -110), r=100)]),  # desc, foot curls left
     "gimel": (0x10902, [L((120, 330), (410, BODY), (410, 0))]),         # body
     "dalet": (0x10903, [L((450, 90), (120, 320), (450, BODY), (450, 20))]),  # body
     "he":    (0x10904, [L((130, BODY), (470, BODY), (470, -40)),        # body (+ stem)
                         L((470, 370), (130, 370)),
                         L((470, 180), (130, 180))]),
-    "wau":   (0x10905, [L((120, BODY), (170, 350), (320, 300), (470, 350), (520, BODY), r=120),  # desc: round cup
+    "wau":   (0x10905, [L((130, BODY), (210, 370), (320, 300), (430, 370), (510, BODY), r=60),  # desc: "Y", arms
+                                                                                                     # slightly curved
                         L((320, 320), (320, DESC + 40))]),
     "zai":   (0x10906, [L((130, BODY), (510, BODY)),                    # body
                         L((130, 0), (510, 0)),
                         L((320, BODY), (320, 0))]),
-    "het":   (0x10907, [L((150, BODY + 36), (150, -36)),                # body (flat post ends reach
-                        L((490, BODY + 36), (490, -36)),                # the same line as bar tops)
-                        L((150, 450), (490, 450)),
-                        L((150, 280), (490, 280)),
-                        L((150, 110), (490, 110))]),
+    "het":   (0x10907, [L((120, BODY + 20), (120, -20)),                # body: a closed box with a
+                        L((560, BODY + 20), (560, -20)),                # middle rung, nearly square
+                        L((120, BODY - 10), (560, BODY - 10)),          # (Siloam squeeze)
+                        L((120, MID), (560, MID)),
+                        L((120, 10), (560, 10))]),
     "tet":   (0x10908, [C(330, MID, 262),                               # body
                         L((205, 155), (455, 405)),
                         L((205, 405), (455, 155))]),
@@ -129,7 +131,7 @@ LETTERS = {
     "pe":    (0x10910, [L((120, 290), (300, BODY), (480, 320), (260, DESC + 60), r=170)]),  # desc
     "sade":  (0x10911, [L((190, DESC + 40), (150, BODY), (290, 250), (380, BODY), (510, 300))]),  # desc
     "qof":   (0x10912, [C(320, 400, 160),                               # desc
-                        L((320, BODY), (320, DESC + 20))]),
+                        L((320, 400), (320, DESC + 20))]),             # stem starts inside the loop
     "rosh":  (0x10913, [L((450, 210), (130, 390), (450, BODY), (450, -200))]),  # desc, straight stem
     "shin":  (0x10914, [L((70, BODY), (190, 30), (320, 400), (450, 30), (570, BODY))]),  # body
     "tau":   (0x10915, [L((120, BODY), (520, 0)),                       # body

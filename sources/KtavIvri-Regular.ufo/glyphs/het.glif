@@ -1,33 +1,33 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="het" format="2">
-  <advance width="544"/>
+  <advance width="644"/>
   <unicode hex="10907"/>
   <outline>
     <contour>
-      <point x="66.0" y="-36.0" type="line"/>
-      <point x="138.0" y="-36.0" type="line"/>
-      <point x="138.0" y="74.0" type="line"/>
-      <point x="406.0" y="74.0" type="line"/>
-      <point x="406.0" y="-36.0" type="line"/>
-      <point x="478.0" y="-36.0" type="line"/>
-      <point x="478.0" y="596.0" type="line"/>
-      <point x="406.0" y="596.0" type="line"/>
-      <point x="406.0" y="486.0" type="line"/>
-      <point x="138.0" y="486.0" type="line"/>
-      <point x="138.0" y="596.0" type="line"/>
-      <point x="66.0" y="596.0" type="line"/>
+      <point x="542.0" y="-26.0" type="line"/>
+      <point x="542.0" y="-20.0" type="line"/>
+      <point x="578.0" y="-20.0" type="line"/>
+      <point x="578.0" y="580.0" type="line"/>
+      <point x="542.0" y="580.0" type="line"/>
+      <point x="542.0" y="586.0" type="line"/>
+      <point x="102.0" y="586.0" type="line"/>
+      <point x="102.0" y="580.0" type="line"/>
+      <point x="66.0" y="580.0" type="line"/>
+      <point x="66.0" y="-20.0" type="line"/>
+      <point x="102.0" y="-20.0" type="line"/>
+      <point x="102.0" y="-26.0" type="line"/>
     </contour>
     <contour>
-      <point x="138.0" y="146.0" type="line"/>
+      <point x="506.0" y="46.0" type="line"/>
+      <point x="138.0" y="46.0" type="line"/>
       <point x="138.0" y="244.0" type="line"/>
-      <point x="406.0" y="244.0" type="line"/>
-      <point x="406.0" y="146.0" type="line"/>
+      <point x="506.0" y="244.0" type="line"/>
     </contour>
     <contour>
-      <point x="406.0" y="316.0" type="line"/>
+      <point x="506.0" y="316.0" type="line"/>
       <point x="138.0" y="316.0" type="line"/>
-      <point x="138.0" y="414.0" type="line"/>
-      <point x="406.0" y="414.0" type="line"/>
+      <point x="138.0" y="514.0" type="line"/>
+      <point x="506.0" y="514.0" type="line"/>
     </contour>
   </outline>
 </glyph>
