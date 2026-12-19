@@ -87,6 +87,11 @@ def _dedupe(poly, min_dist=1.0):
 
 # ---- corners ---------------------------------------------------------------
 
+MIN_RUN = 14.0   # shortest outline piece between two corners (font units)
+SMOOTH_ANGLE = 16.0  # joints that turn less than this (degrees) are made smooth
+TINY = 9.0           # pieces smaller than this (e.g. at a pointed stroke tip) are dropped
+
+
 def _corners(poly, reach=10.0, angle=40.0):
     """Indices of sharp turns, measured between points `reach` units away."""
     n = len(poly)
@@ -116,6 +121,23 @@ def _corners(poly, reach=10.0, angle=40.0):
         window = [turns[(i + d) % n] for d in range(-3, 4)]
         if turns[i] >= max(window) and not (found and found[-1] >= i - 3):
             found.append(i)
+    # corners closer than MIN_RUN along the outline would leave tiny segments:
+    # keep only the sharper of the two
+    def gap(i, j):
+        d, k = 0.0, i
+        while k != j:
+            d += _len(_sub(poly[(k + 1) % n], poly[k]))
+            k = (k + 1) % n
+        return d
+    changed = True
+    while changed and len(found) > 1:
+        changed = False
+        for idx in range(len(found)):
+            i, j = found[idx], found[(idx + 1) % len(found)]
+            if gap(i, j) < MIN_RUN:
+                found.remove(i if turns[i] < turns[j] else j)
+                changed = True
+                break
     return found
 
 
@@ -215,7 +237,8 @@ def _fit(pts, t1, t2, err, depth=0):
             worst, split = _max_error(pts, b, u)
             if worst < err:
                 return [b]
-    if depth > 30:
+    arc = sum(_len(_sub(pts[i + 1], pts[i])) for i in range(len(pts) - 1))
+    if depth > 30 or arc < 2 * MIN_RUN:
         return [b]
     split = max(1, min(len(pts) - 2, split))
     tc = _unit(_sub(pts[split - 1], pts[split + 1]))
@@ -268,14 +291,78 @@ def fit_contour(poly, err):
     return segs
 
 
+def _cleanup(segs):
+    """Drop zero-length pieces and merge straight pieces that continue in line."""
+    # tiny pieces (all four points within TINY units): drop, joining the neighbours
+    out = []
+    for sg in segs:
+        if max(_len(_sub(q, sg[0])) for q in sg[1:]) < TINY and len(segs) > 2:
+            if out:
+                last = out[-1]
+                out[-1] = (last[0], last[1], _add(last[2], _sub(sg[3], last[3])), sg[3])
+            continue
+        out.append(sg)
+    if out and _len(_sub(out[0][0], out[-1][3])) > 1e-6:
+        f = out[0]
+        out[0] = (out[-1][3], _add(f[1], _sub(out[-1][3], f[0])), f[2], f[3])
+    merged = True
+    while merged and len(out) > 2:
+        merged = False
+        for i in range(len(out)):
+            a, b = out[i], out[(i + 1) % len(out)]
+            if _is_straight(*a) and _is_straight(*b):
+                da, db = _unit(_sub(a[3], a[0])), _unit(_sub(b[3], b[0]))
+                if _dot(da, db) > math.cos(math.radians(4)):
+                    p, q = a[0], b[3]
+                    new = (p, _add(p, _mul(_sub(q, p), 1 / 3)), _add(p, _mul(_sub(q, p), 2 / 3)), q)
+                    j = (i + 1) % len(out)
+                    out[i] = new
+                    del out[j]
+                    merged = True
+                    break
+    # nearly-smooth joints (a kink under SMOOTH_ANGLE) are made smooth
+    for i in range(len(out)):
+        a, b = out[i], out[(i + 1) % len(out)]
+        tin, tout = _sub(a[3], a[2]), _sub(b[1], b[0])
+        li, lo = _len(tin), _len(tout)
+        if li < 1e-6 or lo < 1e-6:
+            continue
+        ang = math.degrees(math.acos(max(-1.0, min(1.0, _dot(tin, tout) / (li * lo)))))
+        if 0 < ang < SMOOTH_ANGLE:
+            d = _unit(_add(_unit(tin), _unit(tout)))
+            out[i] = (a[0], a[1], _sub(a[3], _mul(d, li)), a[3])
+            b2 = out[(i + 1) % len(out)]
+            out[(i + 1) % len(out)] = (b2[0], _add(b2[0], _mul(d, lo)), b2[2], b2[3])
+    return out
+
+
+def _snap(segs, lines=(0.0,), within=3.0):
+    """Put on-curve points that sit just off a key line (the baseline) on it."""
+    out = [list(sg) for sg in segs]
+    n = len(out)
+    for i in range(n):
+        p = out[i][3]
+        for y in lines:
+            dy = y - p[1]
+            if 0 < abs(dy) <= within:
+                nxt = out[(i + 1) % n]
+                out[i][2] = (out[i][2][0], out[i][2][1] + dy)
+                out[i][3] = (p[0], y)
+                nxt[1] = (nxt[1][0], nxt[1][1] + dy)
+                nxt[0] = (p[0], y)
+    return [tuple(sg) for sg in out]
+
+
 def fit_path(draw, pen, err=1.5):
     """Read an outline through draw(flatten_pen) and redraw it, fitted, into pen."""
     flat = _FlattenPen()
     draw(flat)
     for poly in flat.contours:
-        segs = fit_contour(poly, err)
-        if not segs:
-            continue
+        segs = _snap(_cleanup(fit_contour(poly, err)))
+        pts = [q for sg in segs for q in (sg[0], sg[3])]
+        if len(segs) < 2 or (max(x for x, _ in pts) - min(x for x, _ in pts) < TINY and
+                             max(y for _, y in pts) - min(y for _, y in pts) < TINY):
+            continue  # nothing left but a speck
         pen.moveTo(segs[0][0])
         for _, c1, c2, p3 in segs:
             if _is_straight(_, c1, c2, p3):

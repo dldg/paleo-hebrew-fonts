@@ -141,7 +141,8 @@ LETTERS = {
 CURSIVE = {
     "bet":   [LOOP((440, BODY), (190, 460), (220, 250), (440, 260), r=70),     # "9", tail sweeps left
               L((440, BODY), (430, 0), (220, -220), r=160)],
-    "gimel": [L((170, 340), (390, BODY), (400, -20), r=60)],
+    "gimel": [L((390, BODY), (400, -20)),                                     # stem, top down
+              L((395, BODY), (170, 340), w="light")],                          # arm flicked down-left
     "dalet": [LOOP((440, BODY), (170, 400), (440, 260), r=60),
               L((440, BODY), (460, 60))],
     "he":    [L((470, BODY), (480, -140)),
@@ -402,6 +403,19 @@ def _brush_stroke(segs, closed, width, weight, step):
     return builder.resolve()
 
 
+def pen_order(pts):
+    """The cursive pen lands heavy and lifts light, so each stroke must run the
+    way the scribe moved: right to left and top to bottom. A stroke drawn the
+    other way is reversed, unless it ends in a tail below the baseline (waw,
+    nun, pe): those start at the head and finish on the tail."""
+    (x0, y0), (x1, y1) = pts[0], pts[-1]
+    if y1 < BASE - 100:
+        return pts
+    left_to_right = x1 - x0 > 60 and abs(x1 - x0) >= 0.5 * abs(y1 - y0)
+    upward = y1 - y0 > 60 and abs(y1 - y0) > abs(x1 - x0)
+    return pts[::-1] if (left_to_right or upward) else pts
+
+
 def outline(strokes, style):
     """Turn a skeleton into one overlap-free filled path."""
     shear = style["slant"]
@@ -413,6 +427,8 @@ def outline(strokes, style):
     for kind, *args in strokes:
         if kind in ("line", "loop"):
             pts, r, weight = args
+            if kind == "line" and style["pen"] == "brush":
+                pts = pen_order(pts)
             segs = centerline([sk(q) for q in pts], kind == "loop",
                               style["radius"] if r is None else r)
         elif kind == "circle" and style["pen"] == "even":
