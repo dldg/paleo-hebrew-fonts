@@ -155,6 +155,11 @@ CURSIVE = {
               L((477, 200), (150, 120))],
     "wau":   [L((130, BODY), (160, 350), (330, 350), (340, BODY),        # one pen stroke: a round "u"
                 (335, 350), (310, 60), (230, DESC + 40), r=70)],                 # whose right arm runs on into the stem
+    "het":   [L((470, BODY + 20), (455, -20)),                                 # Lachish III rev. l.1: a compact
+              L((170, BODY), (160, 0)),                                        # box with a middle rung, "日"
+              L((470, BODY - 10), (170, BODY - 25)),
+              L((465, MID), (165, MID - 15)),
+              L((458, 25), (160, 10))],
     "zai":   [L((160, BODY - 20), (470, BODY), (170, 20), (490, 20), r=50)],         # Lachish III l.5: Z-shaped
     "tet":   [C(330, MID, 255),                                                # circle with cross
               L((330, 80), (330, 480)), L((130, MID), (530, MID))],
@@ -167,8 +172,13 @@ CURSIVE = {
               L((460, BODY), (420, 200), (150, DESC + 20), r=120)],            # small zigzag head, diagonal tail
     "nun":   [L((360, BODY - 70), (420, BODY), (470, 480), (140, DESC + 40), r=60)],  # Lachish III l.2: a small hook turning
                                                                                 # into a long diagonal
+    "semk":  [L((470, BODY + 10), (430, -220)),                                # Lachish III l.5: like he, but the
+              L((550, BODY + 30), (150, 480)),                                 # stem runs on below the baseline
+              L((476, 370), (160, 300)),
+              L((470, 200), (170, 140))],
     "ain":   [OVAL(310, 115, 200, 115)],                                       # Lachish III: a flat oval on the baseline
-    "pe":    [L((150, 330), (270, BODY), (440, 400), (240, DESC + 60), r=150)],
+    "pe":    [L((190, 360), (320, 480), (440, 390), (280, -90), r=110)],           # Lachish III l.5: a small hook,
+                                                                                # barely below the baseline
     "sade":  [L((160, BODY), (200, 60), (130, DESC + 40), r=150),
               L((160, BODY), (290, 250), (380, BODY), (500, 320))],
     "rosh":  [LOOP((440, BODY), (180, 450), (210, 250), (440, 260), r=70),
