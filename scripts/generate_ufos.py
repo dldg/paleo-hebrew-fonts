@@ -91,9 +91,8 @@ DOT = lambda cx, cy, r: ("dot", cx, cy, r)
 # lamed rises, kaf/mem/nun/pe/sade/qof/waw descend.
 LETTERS = {
     # name: (codepoint, [strokes])                                     zone
-    "alep":  (0x10900, [L((150, BODY), (500, BODY + 15)),                # Siloam (PEF squeeze): an "F",
-                        L((210, 300), (470, 390)),                       # the bars meet the stem,
-                        L((210, BODY), (210, -170))]),                   # which drops below the line
+    "alep":  (0x10900, [L((520, BODY), (100, 340), (520, 120)),         # short: a "<" crossed by a stem
+                        L((330, BODY), (330, -60))]),
     "bet":   (0x10901, [L((450, 210), (140, 390), (450, BODY), (450, -60), (435, -190), (300, -190), (190, -110), r=100)]),  # desc, foot curls left
     "gimel": (0x10902, [L((120, 330), (410, BODY), (410, 0))]),         # body
     "dalet": (0x10903, [L((450, 90), (120, 320), (450, BODY), (450, 20))]),  # body
@@ -143,9 +142,6 @@ LETTERS = {
 # reuse the formal skeleton and get the pen treatment (slant, taper, curves).
 # Modelled on the Lachish letters and the cursive forms in Wikipedia's table.
 CURSIVE = {
-    "alep":  [L((340, BODY + 20), (290, -40)),                                 # Lachish III l.2-3: a stem crossed
-              L((580, 520), (130, 380), w="light"),                            # by two parallel bars
-              L((580, 330), (150, 190), w="light")],
     "bet":   [LOOP((440, BODY), (190, 460), (220, 250), (440, 260), r=70),     # "9", tail sweeps left
               L((440, BODY), (410, 180), (170, -210), r=120)],                 # Lachish III: tail runs diagonally down-left
     "gimel": [L((390, BODY), (400, -20)),                                     # Lachish III l.2: stem, top down,
