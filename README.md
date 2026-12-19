@@ -66,7 +66,7 @@ See the [Google Fonts guide](https://googlefonts.github.io/gf-guide/). Pre-submi
       GF Latin Core; ask Google Fonts whether a Phoenician-only family is acceptable (as with
       Noto Sans Phoenician) or design a companion Latin
 - [x] Spacing: shape-aware sidebearings and automatic collision kerning (`scripts/spacing.py`)
-- [ ] Review spacing and kerning by eye in longer texts ([`documentation/spacing-proof.html`](documentation/spacing-proof.html))
+- [x] Review spacing and kerning by eye in longer texts ([`documentation/spacing-proof.html`](documentation/spacing-proof.html))
 - [ ] Bump the version to 1.000 for the first release (`version_format` check)
 - [x] Publish this repository on GitHub
 - [x] Ask Google Fonts the pre-submission questions ([#11776](https://github.com/google/fonts/issues/11776))
