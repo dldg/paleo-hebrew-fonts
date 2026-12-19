@@ -169,8 +169,7 @@ CURSIVE = {
     "lamed": [L((440, ASC), (190, 120), (230, 20), (470, 70), r=110)],         # tall stroke, curls right
     "mem":   [L((180, 500), (250, 230), (320, BODY), (390, 230), (460, BODY), r=50),  # Lachish III l.2: a "g":
               L((460, BODY), (420, 200), (150, DESC + 20), r=120)],            # small zigzag head, diagonal tail
-    "nun":   [L((360, BODY - 70), (420, BODY), (470, 480), (140, DESC + 40), r=60)],  # Lachish III l.2: a small hook turning
-                                                                                # into a long diagonal
+    "nun":   [L((160, BODY), (240, 200), (430, 400), (260, DESC + 40), r=90)],
     "semk":  [L((470, BODY + 10), (430, -220)),                                # Lachish III l.5: like he, but the
               L((550, BODY + 30), (150, 480)),                                 # stem runs on below the baseline
               L((476, 370), (160, 300)),
