@@ -57,7 +57,11 @@ See the [Google Fonts guide](https://googlefonts.github.io/gf-guide/). Pre-submi
 (Latin coverage, encoding, one family or two) are open in
 [google/fonts#11776](https://github.com/google/fonts/issues/11776). Remaining items:
 
-- [ ] Review and redraw every letter against the primary sources
+- [x] Review and redraw every letter against the primary sources: all 22 formal letters against
+      the Siloam inscription; 19 cursive letters against Lachish Letters II and III and the Arad ostraca
+- [ ] Check cursive ṭet, qof and ṣade against a clear photo (none in the freely licensed images so
+      far), and re-check the Lachish III forms against the original, since the photographed
+      replica's text differs from it
 - [ ] Decide on Latin support: FontBakery's `glyph_coverage` / `render_own_name` checks expect
       GF Latin Core; ask Google Fonts whether a Phoenician-only family is acceptable (as with
       Noto Sans Phoenician) or design a companion Latin
