@@ -45,6 +45,18 @@ anyone who did not choose them. They are rebuilt with `make keyboard`.
   unsigned); remove it in Settings → General → VPN & Device Management. The fonts work in apps
   that let you choose a font, such as Pages, Keynote and Word.
 
+### Mac keyboard layout
+
+`fonts/keyboard/Paleo-Hebrew.keylayout` types real Paleo-Hebrew (Phoenician block) text, so it
+works with the regular Ktav Ivri fonts and shows in Apple's own Phoenician font where these
+are not installed. The letters sit on the keys of the standard Mac Hebrew layout; the
+final-letter keys type the regular letter, `/` types the word divider 𐤟, and Option gives
+the numbers 𐤖 𐤚 𐤛 (1, 2, 3), 𐤗 (10, on 0), 𐤘 (20, on -) and 𐤙 (100, on =). With ⌘ the
+keys are US QWERTY, so shortcuts keep working.
+
+To install: copy it to `~/Library/Keyboard Layouts`, log out and back in, then add
+**Paleo-Hebrew** in System Settings → Keyboard → Text Input → Edit → + (under Others).
+
 ## Building
 
 Everything uses open-source tools ([fontmake](https://github.com/googlefonts/fontmake),

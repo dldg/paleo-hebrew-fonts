@@ -39,7 +39,12 @@ KEYBOARD := $(foreach f,$(FAMILIES),fonts/keyboard/$(f)Keyboard-Regular.ttf)
 
 PROFILE  := fonts/keyboard/KtavIvriKeyboardFonts.mobileconfig
 
-keyboard: build $(KEYBOARD) $(PROFILE)
+LAYOUT   := fonts/keyboard/Paleo-Hebrew.keylayout
+
+keyboard: build $(KEYBOARD) $(PROFILE) $(LAYOUT)
+
+$(LAYOUT): scripts/make_keylayout.py
+	$(PY) scripts/make_keylayout.py $@
 
 $(PROFILE): $(KEYBOARD) scripts/make_font_profile.py
 	$(PY) scripts/make_font_profile.py $@ $(KEYBOARD)
