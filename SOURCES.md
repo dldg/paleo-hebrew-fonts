@@ -5,7 +5,9 @@ or third-party drawings are included in this repository: reference images are ke
 in `photos/`, which is excluded from git, because they belong to their photographers,
 museums and publishers.
 
-The letters were compared against freely licensed photographs on Wikimedia Commons: Lachish
+The letters were compared against freely licensed images on Wikimedia Commons: the Siloam
+inscription (a photograph and the Palestine Exploration Fund plate from a squeeze, both public
+domain), Lachish
 Letter III (a replica, public domain, and the original, Matson Collection, Library of Congress,
 public domain), Lachish Letter II (public domain drawing), Letter IV (Wellcome Collection,
 CC BY 4.0) and Arad ostracon 18 (Gary Todd, CC0).
