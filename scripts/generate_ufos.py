@@ -78,7 +78,8 @@ def LOOP(*pts, r=None):
     return ("loop", list(pts), r, "main")
 
 
-C = lambda cx, cy, r: ("circle", cx, cy, r)
+C = lambda cx, cy, r: ("circle", cx, cy, r, r)
+OVAL = lambda cx, cy, rx, ry: ("circle", cx, cy, rx, ry)   # cursive only
 DOT = lambda cx, cy, r: ("dot", cx, cy, r)
 
 # Where two strokes meet at a corner, draw them as ONE polyline: separate
@@ -140,13 +141,13 @@ LETTERS = {
 # Modelled on the Lachish letters and the cursive forms in Wikipedia's table.
 CURSIVE = {
     "bet":   [LOOP((440, BODY), (190, 460), (220, 250), (440, 260), r=70),     # "9", tail sweeps left
-              L((440, BODY), (430, 0), (220, -220), r=160)],
+              L((440, BODY), (410, 180), (170, -210), r=120)],                 # Lachish III: tail runs diagonally down-left
     "gimel": [L((390, BODY), (400, -20)),                                     # stem, top down
               L((395, BODY), (170, 340), w="light")],                          # arm flicked down-left
     "dalet": [LOOP((440, BODY), (170, 400), (440, 260), r=60),
               L((440, BODY), (460, 60))],
-    "he":    [L((470, BODY), (480, -140)),
-              L((470, BODY), (150, 480)),
+    "he":    [L((470, BODY + 10), (485, -40)),                               # Lachish III: short stem,
+              L((550, BODY + 30), (150, 470)),                                 # top bar starts right of it
               L((474, 380), (150, 300)),
               L((477, 200), (150, 120))],
     "wau":   [L((130, BODY), (160, 350), (330, 350), (340, BODY),        # one pen stroke: a round "u"
@@ -156,19 +157,19 @@ CURSIVE = {
               L((330, 80), (330, 480)), L((130, MID), (530, MID))],
     "yod":   [L((200, 500), (440, BODY), (220, 70), (420, 60), r=50),         # a "z" (smaller than zayin)
               L((460, 330), (170, 250), w="light")],                           # crossed by a light bar
-    "kaf":   [L((470, BODY), (450, 100), (330, DESC + 20), r=200),             # long tail sweeping left
-              L((160, BODY), (450, 300), (190, 90))],
+    "kaf":   [L((480, BODY), (300, 230), (110, DESC + 40), r=90),              # Lachish III: a "y": right arm runs
+              L((190, BODY - 30), (300, 230))],                                # on into the long tail
     "lamed": [L((440, ASC), (190, 120), (230, 20), (470, 70), r=110)],         # tall stroke, curls right
     "mem":   [L((80, 500), (170, 220), (260, BODY), (350, 220), (450, BODY), r=60),
               L((450, BODY), (440, 100), (320, DESC + 20), r=200)],
     "nun":   [L((160, BODY), (240, 200), (430, 400), (260, DESC + 40), r=90)],
-    "ain":   [C(320, 165, 165)],                                               # Lachish III: small, sits on the baseline
+    "ain":   [OVAL(310, 115, 200, 115)],                                       # Lachish III: a flat oval on the baseline
     "pe":    [L((150, 330), (270, BODY), (440, 400), (240, DESC + 60), r=150)],
     "sade":  [L((160, BODY), (200, 60), (130, DESC + 40), r=150),
               L((160, BODY), (290, 250), (380, BODY), (500, 320))],
     "rosh":  [LOOP((440, BODY), (180, 450), (210, 250), (440, 260), r=70),
               L((440, BODY), (430, -40), (360, -220), r=150)],
-    "shin":  [L((80, BODY), (180, 30), (320, 400), (450, 30), (560, BODY), r=50)],
+    "shin":  [L((60, 320), (190, 20), (330, 260), (470, 20), (600, 320), r=60)],  # Lachish III: low and wide
     "tau":   [L((110, 360), (530, 400)),                                       # leaning cross
               L((400, BODY), (240, -60))],
 }
@@ -432,7 +433,8 @@ def outline(strokes, style):
             segs = centerline([sk(q) for q in pts], kind == "loop",
                               style["radius"] if r is None else r)
         elif kind == "circle" and style["pen"] == "even":
-            cx, cy, rad = args
+            cx, cy, rad, ry = args
+            assert rad == ry, "ovals are drawn with the cursive pen only"
             p = pathops.Path()
             draw_circle(p.getPen(), *sk((cx, cy)), rad)
             p.stroke(style["width"], pathops.LineCap.BUTT_CAP, pathops.LineJoin.ROUND_JOIN, 4.0)
@@ -440,10 +442,10 @@ def outline(strokes, style):
             result.addPath(p)
             continue
         elif kind == "circle":
-            cx, cy, rad = args
-            n = max(48, int(2 * math.pi * rad / 6))  # fine enough to read as round
+            cx, cy, rad, ry = args
+            n = max(48, int(2 * math.pi * max(rad, ry) / 6))  # fine enough to read as round
             ring = [sk((cx + rad * math.cos(2 * math.pi * i / n),
-                        cy + rad * math.sin(2 * math.pi * i / n))) for i in range(n)]
+                        cy + ry * math.sin(2 * math.pi * i / n))) for i in range(n)]
             segs = centerline(ring, True, 0)
             kind, weight = "loop", "main"
         elif kind == "dot":
