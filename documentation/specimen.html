@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ktav Ivri — Paleo-Hebrew specimen</title>
+<style>
+  :root { --ink: #2b2118; --paper: #f6f1e7; --muted: #8a7b68; --rule: #e2d8c6; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-weight: 600; font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+       color: var(--muted); margin: 40px 0 12px; font-weight: 600; }
+  p.lead { color: var(--muted); margin: 0 0 24px; }
+  .lapidary { font-family: "Ktav Ivri"; }
+  .cursive  { font-family: "Ktav Ivri Cursive"; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+          gap: 8px; direction: rtl; }
+  .cell { background: #fffdf8; border: 1px solid var(--rule); border-radius: 6px;
+          text-align: center; padding: 10px 4px 6px; }
+  .cell .g { font-size: 52px; line-height: 1.25; }
+  .cell .h { font-size: 18px; font-family: serif; }
+  .cell .n { font-size: 11px; color: var(--muted); direction: ltr; }
+  .sample { direction: rtl; font-size: 44px; line-height: 1.6; background: #fffdf8;
+            border: 1px solid var(--rule); border-radius: 6px; padding: 16px 24px; }
+  textarea { width: 100%; box-sizing: border-box; font: 20px/1.4 serif; direction: rtl;
+             padding: 10px; border: 1px solid var(--rule); border-radius: 6px; background: #fffdf8; }
+  label { display: block; margin-bottom: 6px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ktav Ivri</h1>
+  <p class="lead">Draft Paleo-Hebrew fonts: a lapidary style (inscriptions) and a cursive style (ink on ostraca).
+     Text is encoded in the Unicode Phoenician block (U+10900–U+1091F).</p>
+
+  <h2>Type Hebrew — see it in Paleo-Hebrew</h2>
+  <label for="src">Hebrew text (final letters and niqqud are handled):</label>
+  <textarea id="src" rows="2">ברוך יהוה אשר נתן מנוחה לעמו ישראל</textarea>
+  <h2>Ktav Ivri</h2>
+  <div class="sample lapidary" id="out1"></div>
+  <h2>Ktav Ivri Cursive</h2>
+  <div class="sample cursive" id="out2"></div>
+
+  <h2>Character set — Ktav Ivri</h2>
+  <div class="grid lapidary-grid" id="grid1"></div>
+  <h2>Character set — Ktav Ivri Cursive</h2>
+  <div class="grid cursive-grid" id="grid2"></div>
+  <p class="note">Draft v0.100. Letterforms are modelled on the Siloam inscription and the Lachish and Arad
+     ostraca. They are still generated from stroke skeletons and will be refined by hand before release.</p>
+</main>
+<script>
+  // Load the fonts with a cache-busting query so a reload always shows the latest build.
+  for (const [family, file] of [["Ktav Ivri", "KtavIvri-Regular.ttf"],
+                                ["Ktav Ivri Cursive", "KtavIvriCursive-Regular.ttf"]]) {
+    const face = new FontFace(family, `url(../fonts/ttf/${file}?t=${Date.now()})`);
+    face.load().then(f => document.fonts.add(f));
+  }
+  const HEB = "אבגדהוזחטיכלמנסעפצקרשת";
+  const FINALS = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+  const NAMES = ["alep","bet","gimel","dalet","he","wau","zai","het","tet","yod","kaf",
+                 "lamed","mem","nun","semk","ain","pe","sade","qof","rosh","shin","tau"];
+  const toPaleo = s => [...s.normalize("NFD")].map(ch => {
+    if (/[\u0591-\u05C7]/.test(ch)) return "";            // drop niqqud / cantillation
+    if (FINALS[ch]) ch = FINALS[ch];
+    const i = HEB.indexOf(ch);
+    if (i >= 0) return String.fromCodePoint(0x10900 + i);
+    if (ch === " ") return " ";
+    return ch;
+  }).join("");
+  const src = document.getElementById("src");
+  const render = () => {
+    const t = toPaleo(src.value);
+    document.getElementById("out1").textContent = t;
+    document.getElementById("out2").textContent = t;
+  };
+  src.addEventListener("input", render); render();
+
+  const extra = [[0x10916,"1"],[0x1091A,"2"],[0x1091B,"3"],[0x10917,"10"],
+                 [0x10918,"20"],[0x10919,"100"],[0x1091F,"word sep."]];
+  for (const [id, cls] of [["grid1","lapidary"],["grid2","cursive"]]) {
+    const grid = document.getElementById(id);
+    const cells = NAMES.map((n, i) => [0x10900 + i, HEB[i], n]).concat(extra.map(([cp, n]) => [cp, "", n]));
+    for (const [cp, h, n] of cells) {
+      const d = document.createElement("div"); d.className = "cell";
+      d.innerHTML = `<div class="g ${cls}">${String.fromCodePoint(cp)}</div>
+                     <div class="h">${h || "&nbsp;"}</div>
+                     <div class="n">${n} · U+${cp.toString(16).toUpperCase()}</div>`;
+      grid.appendChild(d);
+    }
+  }
+</script>
+</body>
+</html>

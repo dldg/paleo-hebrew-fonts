@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="rosh" format="2">
+  <advance width="498"/>
+  <unicode hex="10913"/>
+  <outline>
+    <contour>
+      <point x="366.25762939453125" y="256.4554443359375" type="line"/>
+      <point x="366.25762939453125" y="-200.0" type="line"/>
+      <point x="438.25762939453125" y="-200.0" type="line"/>
+      <point x="438.25762939453125" y="530.0" type="line" smooth="yes"/>
+      <point x="438.25762939453125" y="564.4710693359375"/>
+      <point x="391.9244384765625" y="594.7738037109375"/>
+      <point x="360.34344482421875" y="580.9571533203125" type="qcurve" smooth="yes"/>
+      <point x="95.31288146972656" y="465.0062255859375" type="line" smooth="yes"/>
+      <point x="60.0" y="449.55682373046875"/>
+      <point x="60.0" y="390.44317626953125"/>
+      <point x="95.31288146972656" y="374.9937744140625" type="qcurve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="366.25762939453125" y="335.0445556640625" type="line"/>
+      <point x="172.07376098632812" y="420.0" type="line"/>
+      <point x="366.25762939453125" y="504.9554443359375" type="line"/>
+    </contour>
+  </outline>
+</glyph>

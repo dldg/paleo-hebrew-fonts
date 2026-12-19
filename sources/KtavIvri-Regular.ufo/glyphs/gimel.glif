@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gimel" format="2">
+  <advance width="468"/>
+  <unicode hex="10902"/>
+  <outline>
+    <contour>
+      <point x="336.3702087402344" y="485.5004577636719" type="line"/>
+      <point x="336.3702087402344" y="0.0" type="line"/>
+      <point x="408.3702087402344" y="0.0" type="line"/>
+      <point x="408.3702087402344" y="530.0" type="line" smooth="yes"/>
+      <point x="408.3702087402344" y="567.586669921875"/>
+      <point x="355.9441833496094" y="592.9202270507812"/>
+      <point x="326.49505615234375" y="569.5640869140625" type="qcurve" smooth="yes"/>
+      <point x="60.0" y="358.2059326171875" type="line"/>
+      <point x="104.74041748046875" y="301.7940673828125" type="line"/>
+    </contour>
+  </outline>
+</glyph>

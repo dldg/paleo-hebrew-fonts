@@ -1,0 +1,69 @@
+# Ktav Ivri — Paleo-Hebrew fonts
+
+Two open-source font families for the **Paleo-Hebrew alphabet** (כתב עברי קדום),
+intended for submission to Google Fonts:
+
+| Family | Style | Modelled on |
+|---|---|---|
+| **Ktav Ivri** | Lapidary ("print"): straight, even strokes | Carved inscriptions: Siloam tunnel, Mesha-era monuments, seals |
+| **Ktav Ivri Cursive** | Ink hand: rounded strokes, slight lean, descenders sweeping left | Ostraca: Lachish letters, Arad, Samaria; Paleo-Hebrew in the Dead Sea Scrolls |
+
+> **Status: early draft (v0.100).** The current glyphs were generated from simple stroke
+> skeletons to bootstrap the project. Every letter still needs to be checked and redrawn
+> against the primary sources before release.
+
+## Encoding
+
+Unicode does not encode Paleo-Hebrew separately: it is treated as a style of the
+**Phoenician** script, block U+10900–U+1091F. The fonts map:
+
+- the 22 letters, U+10900 (alep) … U+10915 (tau)
+- numerals U+10916–U+1091B and the word separator U+1091F
+- space, no-break space, ZWJ/ZWNJ
+
+To type it, either use a Phoenician keyboard layout, or convert ordinary Hebrew text:
+`documentation/specimen.html` contains a small converter (א→𐤀 … ת→𐤕, finals folded,
+niqqud dropped).
+
+## Building
+
+Everything uses open-source tools ([fontmake](https://github.com/googlefonts/fontmake),
+[fontTools](https://github.com/fonttools/fonttools), [skia-pathops](https://github.com/fonttools/skia-pathops),
+[FontBakery](https://github.com/fonttools/fontbakery)). You need Python 3.9+.
+
+```bash
+make venv     # create .venv with the tools
+make build    # sources/*.ufo -> fonts/ttf/*.ttf and fonts/webfonts/*.woff2
+make test     # FontBakery, Google Fonts profile
+make proof    # open http://127.0.0.1:8765/documentation/specimen.html
+```
+
+## Editing the glyphs
+
+The sources are **UFO** files in `sources/`, the open format every free font editor reads:
+
+- [Fontra](https://fontra.xyz) — browser-based, open source, made by Google Fonts collaborators
+  (`pip install fontra && fontra filesystem sources/`)
+- [FontForge](https://fontforge.org) — desktop, open source
+- Commercial options (Glyphs, FontLab, RoboFont) also read UFO.
+
+`scripts/generate_ufos.py` created the first drafts from stroke skeletons. Tweaking a skeleton
+and running `make drafts` is a fast way to iterate on the overall shapes. **Once you start
+hand-editing the UFOs, stop running `make drafts`**: it overwrites the sources.
+
+## Road to Google Fonts
+
+See the [Google Fonts guide](https://googlefonts.github.io/gf-guide/). Remaining items:
+
+- [ ] Review and redraw every letter against the primary sources
+- [ ] Decide on Latin support: FontBakery's `glyph_coverage` / `render_own_name` checks expect
+      GF Latin Core; ask Google Fonts whether a Phoenician-only family is acceptable (as with
+      Noto Sans Phoenician) or design a companion Latin
+- [ ] Kerning and spacing review
+- [ ] Bump the version to 1.000 for the first release (`version_format` check)
+- [ ] Publish this repository on GitHub, sign the Google CLA
+- [ ] Submit to google/fonts (pull request adding `ofl/ktavivri/` and `ofl/ktavivricursive/`)
+
+## License
+
+[SIL Open Font License 1.1](OFL.txt), no Reserved Font Name.

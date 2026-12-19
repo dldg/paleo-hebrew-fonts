@@ -1,0 +1,21 @@
+# Sources
+
+The letterforms are drawn from study of the ancient inscriptions themselves. No photographs
+or third-party drawings are included in this repository: reference images are kept locally
+in `photos/`, which is excluded from git, because they belong to their photographers,
+museums and publishers.
+
+## Lapidary style (Ktav Ivri)
+
+- **Siloam inscription** (Hezekiah's tunnel, Jerusalem, c. 700 BCE), Istanbul Archaeology Museums.
+
+## Cursive style (Ktav Ivri Cursive)
+
+- **Lachish letters** (Tell ed-Duweir ostraca, early 6th century BCE), in particular Letters III and IV.
+  British Museum and Israel Museum.
+- **Arad ostraca** (Eliashib archive, c. 600 BCE), including Arad 16. Israel Museum / Israel Antiquities Authority.
+
+## Further reading
+
+- Ada Yardeni, *The Book of Hebrew Script: History, Palaeography, Script Styles, Calligraphy and Design*.
+- Unicode Standard, Phoenician block (U+10900–U+1091F), and its notes on Paleo-Hebrew.

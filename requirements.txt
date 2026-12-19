@@ -1,0 +1,6 @@
+fontmake==3.11.1
+fonttools[woff]==4.60.2
+ufo2ft==3.6.9
+ufoLib2==0.18.1
+skia-pathops==0.8.0.post2
+fontbakery[googlefonts]==1.1.0

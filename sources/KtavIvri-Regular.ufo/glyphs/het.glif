@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="het" format="2">
+  <advance width="532"/>
+  <unicode hex="10907"/>
+  <outline>
+    <contour>
+      <point x="60.0" y="-36.0" type="line"/>
+      <point x="132.0" y="-36.0" type="line"/>
+      <point x="132.0" y="74.0" type="line"/>
+      <point x="400.0" y="74.0" type="line"/>
+      <point x="400.0" y="-36.0" type="line"/>
+      <point x="472.0" y="-36.0" type="line"/>
+      <point x="472.0" y="596.0" type="line"/>
+      <point x="400.0" y="596.0" type="line"/>
+      <point x="400.0" y="486.0" type="line"/>
+      <point x="132.0" y="486.0" type="line"/>
+      <point x="132.0" y="596.0" type="line"/>
+      <point x="60.0" y="596.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="132.0" y="146.0" type="line"/>
+      <point x="132.0" y="244.0" type="line"/>
+      <point x="400.0" y="244.0" type="line"/>
+      <point x="400.0" y="146.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="400.0" y="316.0" type="line"/>
+      <point x="132.0" y="316.0" type="line"/>
+      <point x="132.0" y="414.0" type="line"/>
+      <point x="400.0" y="414.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

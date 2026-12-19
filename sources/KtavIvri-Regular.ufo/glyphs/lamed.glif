@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lamed" format="2">
+  <advance width="511"/>
+  <unicode hex="1090B"/>
+  <outline>
+    <contour>
+      <point x="65.76704406738281" y="61.271087646484375" type="line" smooth="yes"/>
+      <point x="53.026519775390625" y="29.612794876098633"/>
+      <point x="83.83804321289062" y="-16.000001907348633"/>
+      <point x="117.96383666992188" y="-16.0" type="qcurve" smooth="yes"/>
+      <point x="427.9638366699219" y="-16.0" type="line"/>
+      <point x="427.9638366699219" y="56.0" type="line"/>
+      <point x="141.2575225830078" y="56.0" type="line"/>
+      <point x="451.36083984375" y="826.5597534179688" type="line"/>
+      <point x="384.56683349609375" y="853.4402465820312" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="alep" format="2">
+  <advance width="579"/>
+  <unicode hex="10900"/>
+  <outline>
+    <contour>
+      <point x="276.7125244140625" y="482.2588195800781" type="line"/>
+      <point x="92.58321380615234" y="385.81011962890625" type="line" smooth="yes"/>
+      <point x="60.0" y="368.74273681640625"/>
+      <point x="60.0" y="311.25726318359375"/>
+      <point x="92.5832290649414" y="294.1898498535156" type="qcurve" smooth="yes"/>
+      <point x="276.7125244140625" y="197.7411651611328" type="line"/>
+      <point x="276.7125244140625" y="-60.0" type="line"/>
+      <point x="348.7125244140625" y="-60.0" type="line"/>
+      <point x="348.7125244140625" y="160.02688598632812" type="line"/>
+      <point x="486.0082702636719" y="88.11006164550781" type="line"/>
+      <point x="519.416748046875" y="151.8899383544922" type="line"/>
+      <point x="348.7125244140625" y="241.30645751953125" type="line"/>
+      <point x="348.7125244140625" y="438.69354248046875" type="line"/>
+      <point x="519.416748046875" y="528.1100463867188" type="line"/>
+      <point x="486.0082702636719" y="591.8899536132812" type="line"/>
+      <point x="348.7125244140625" y="519.97314453125" type="line"/>
+      <point x="348.7125244140625" y="560.0" type="line"/>
+      <point x="276.7125244140625" y="560.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="276.7125244140625" y="400.9792785644531" type="line"/>
+      <point x="276.7125244140625" y="279.020751953125" type="line"/>
+      <point x="160.29757690429688" y="340.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>
