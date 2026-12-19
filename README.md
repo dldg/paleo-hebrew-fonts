@@ -25,6 +25,19 @@ To type it, either use a Phoenician keyboard layout, or convert ordinary Hebrew 
 `documentation/specimen.html` contains a small converter (א→𐤀 … ת→𐤕, finals folded,
 niqqud dropped).
 
+### Keyboard fonts (personal use)
+
+`fonts/keyboard/` holds **Ktav Ivri Keyboard** and **Ktav Ivri Cursive Keyboard**: copies of
+the fonts that also map the ordinary Hebrew letters (U+05D0–U+05EA) to the Paleo-Hebrew
+shapes. Type Hebrew on a normal keyboard, choose one of these fonts, and it shows in
+Paleo-Hebrew; the text itself stays Hebrew, so it is searchable and reads as square script in
+any other font. Final letters use the regular shapes, niqqud and cantillation marks are
+hidden, and maqaf and sof pasuq show the word divider.
+
+They are a convenience, not part of the Google Fonts submission: Unicode encodes Paleo-Hebrew
+in the Phoenician block, and Hebrew text set in these fonts no longer looks like Hebrew to
+anyone who did not choose them. They are rebuilt with `make keyboard`.
+
 ## Building
 
 Everything uses open-source tools ([fontmake](https://github.com/googlefonts/fontmake),
@@ -35,6 +48,7 @@ Everything uses open-source tools ([fontmake](https://github.com/googlefonts/fon
 make venv     # create .venv with the tools
 make build    # sources/*.ufo -> fonts/ttf/*.ttf and fonts/webfonts/*.woff2
 make test     # FontBakery, Google Fonts profile
+make keyboard # fonts/keyboard: Hebrew-keyboard copies (personal use)
 make proof    # open http://127.0.0.1:8765/documentation/specimen.html
 ```
 
