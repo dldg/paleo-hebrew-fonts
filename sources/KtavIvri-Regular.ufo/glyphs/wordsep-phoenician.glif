@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="wordsep-phoenician" format="2">
-  <advance width="230"/>
+  <advance width="159"/>
   <unicode hex="1091F"/>
   <outline>
     <contour>
-      <point x="170.0" y="280.0" type="qcurve" smooth="yes"/>
-      <point x="170.0" y="302.7823715209961"/>
-      <point x="137.7823715209961" y="335.0"/>
-      <point x="115.0" y="335.0" type="qcurve" smooth="yes"/>
-      <point x="92.21762275695801" y="335.0"/>
-      <point x="60.0" y="302.7823715209961"/>
-      <point x="60.0" y="280.0" type="qcurve" smooth="yes"/>
-      <point x="60.0" y="257.2176284790039"/>
-      <point x="92.21762275695801" y="225.0"/>
-      <point x="115.0" y="225.0" type="qcurve" smooth="yes"/>
-      <point x="137.7823715209961" y="225.0"/>
-      <point x="170.0" y="257.2176284790039"/>
+      <point x="134.5323028564453" y="280.0" type="qcurve" smooth="yes"/>
+      <point x="134.5323028564453" y="302.7823715209961"/>
+      <point x="102.31466674804688" y="335.0"/>
+      <point x="79.53229522705078" y="335.0" type="qcurve" smooth="yes"/>
+      <point x="56.74991798400879" y="335.0"/>
+      <point x="24.53229522705078" y="302.7823715209961"/>
+      <point x="24.53229522705078" y="280.0" type="qcurve" smooth="yes"/>
+      <point x="24.53229522705078" y="257.2176284790039"/>
+      <point x="56.74991798400879" y="225.0"/>
+      <point x="79.53229522705078" y="225.0" type="qcurve" smooth="yes"/>
+      <point x="102.31466674804688" y="225.0"/>
+      <point x="134.5323028564453" y="257.2176284790039"/>
     </contour>
   </outline>
 </glyph>

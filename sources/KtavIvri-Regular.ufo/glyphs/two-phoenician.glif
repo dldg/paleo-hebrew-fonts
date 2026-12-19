@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="two-phoenician" format="2">
-  <advance width="392"/>
+  <advance width="388"/>
   <unicode hex="1091A"/>
   <outline>
     <contour>
-      <point x="60.0" y="40.0" type="line"/>
-      <point x="132.0" y="40.0" type="line"/>
-      <point x="132.0" y="520.0" type="line"/>
-      <point x="60.0" y="520.0" type="line"/>
+      <point x="58.105262756347656" y="40.0" type="line"/>
+      <point x="130.1052703857422" y="40.0" type="line"/>
+      <point x="130.1052703857422" y="520.0" type="line"/>
+      <point x="58.105262756347656" y="520.0" type="line"/>
     </contour>
     <contour>
-      <point x="260.0" y="40.0" type="line"/>
-      <point x="332.0" y="40.0" type="line"/>
-      <point x="332.0" y="520.0" type="line"/>
-      <point x="260.0" y="520.0" type="line"/>
+      <point x="258.1052551269531" y="40.0" type="line"/>
+      <point x="330.1052551269531" y="40.0" type="line"/>
+      <point x="330.1052551269531" y="520.0" type="line"/>
+      <point x="258.1052551269531" y="520.0" type="line"/>
     </contour>
   </outline>
 </glyph>

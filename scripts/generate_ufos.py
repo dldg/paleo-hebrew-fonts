@@ -33,6 +33,7 @@ import ufoLib2
 from fontTools.pens.cu2quPen import Cu2QuPen
 
 from fitcurves import fit_path
+from spacing import collision_kerning, edges, profile
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
@@ -187,7 +188,11 @@ OTHERS = {
     "wordsep-phoenician": (0x1091F, [DOT(150, MID, 55)]),
 }
 
-SIDEBEARING = 60
+# Spacing (see scripts/spacing.py): every letter gets the same white area
+# beside it in the body zone; a straight vertical side gets SPACE_TARGET.
+SPACE_TARGET = 66
+SPACE_MAX_DEPTH = 100     # deeper openings count as this deep
+KERN_MIN_GAP = 30         # pairs whose ink comes closer than this are opened up
 
 STYLES = {
     "KtavIvri": dict(
@@ -440,19 +445,19 @@ def outline(strokes, style):
     return result
 
 
-def place(glyph, path, fit=False):
-    """Draw path into glyph with fixed sidebearings; all-quadratic output.
-    With fit, dense outlines (the cursive pen) are refitted with few curves."""
-    xmin, _, xmax, _ = path.bounds
-    dx = SIDEBEARING - xmin
+def place(glyph, path, style):
+    """Draw path into glyph with shape-aware sidebearings; all-quadratic output.
+    Dense outlines (the cursive pen) are refitted with few curves."""
+    prof = profile(path.draw, style["slant"], MID)
+    left, right = edges(prof, (BASE, BODY), SPACE_TARGET, SPACE_MAX_DEPTH)
     moved = pathops.Path()
-    path.draw(_Offset(moved.getPen(), dx))
+    path.draw(_Offset(moved.getPen(), -left))
     out = Cu2QuPen(glyph.getPen(), max_err=1.0, reverse_direction=False)
-    if fit:
+    if style["pen"] == "brush":
         fit_path(moved.draw, out, err=FIT_TOLERANCE)
     else:
         moved.draw(out)
-    glyph.width = round(xmax - xmin + 2 * SIDEBEARING)
+    glyph.width = round(right - left)
 
 
 class _Offset:
@@ -539,7 +544,7 @@ def build(style_key, style, force):
         pen.moveTo((x0, y0)); pen.lineTo((x0, y1)); pen.lineTo((x1, y1)); pen.lineTo((x1, y0))
         pen.closePath()
 
-    for name, cp, width in [("space", 0x20, 300), ("uni00A0", 0xA0, 300),
+    for name, cp, width in [("space", 0x20, 260), ("uni00A0", 0xA0, 260),
                             ("zerowidthjoiner", 0x200D, 0),
                             ("zerowidthnonjoiner", 0x200C, 0)]:
         g = font.newGlyph(name)
@@ -552,9 +557,15 @@ def build(style_key, style, force):
             strokes = style["overrides"].get(name, strokes)
             g = font.newGlyph(name)
             g.unicodes = [cp]
-            place(g, outline(strokes, style), fit=style["pen"] == "brush")
+            place(g, outline(strokes, style), style)
             order.append(name)
             psnames[name] = f"u{cp:05X}"
+
+    # Open up pairs whose ink would collide (tails, ascenders, wide bars).
+    shapes = {name: (profile(font[name].draw), font[name].width)
+              for table in (LETTERS, OTHERS) for name in table}
+    for pair, value in sorted(collision_kerning(shapes, KERN_MIN_GAP).items()):
+        font.kerning[pair] = value
 
     psnames.update({"uni00A0": "uni00A0", "zerowidthjoiner": "uni200D",
                     "zerowidthnonjoiner": "uni200C"})

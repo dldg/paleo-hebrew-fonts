@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="zai" format="2">
-  <advance width="500"/>
+  <advance width="426"/>
   <unicode hex="10906"/>
   <outline>
     <contour>
-      <point x="440.0" y="-36.0" type="line"/>
-      <point x="440.0" y="36.0" type="line"/>
-      <point x="286.0" y="36.0" type="line"/>
-      <point x="286.0" y="524.0" type="line"/>
-      <point x="440.0" y="524.0" type="line"/>
-      <point x="440.0" y="596.0" type="line"/>
-      <point x="60.0" y="596.0" type="line"/>
-      <point x="60.0" y="524.0" type="line"/>
-      <point x="214.0" y="524.0" type="line"/>
-      <point x="214.0" y="36.0" type="line"/>
-      <point x="60.0" y="36.0" type="line"/>
-      <point x="60.0" y="-36.0" type="line"/>
+      <point x="403.0175476074219" y="-36.0" type="line"/>
+      <point x="403.0175476074219" y="36.0" type="line"/>
+      <point x="249.01754760742188" y="36.0" type="line"/>
+      <point x="249.01754760742188" y="524.0" type="line"/>
+      <point x="403.0175476074219" y="524.0" type="line"/>
+      <point x="403.0175476074219" y="596.0" type="line"/>
+      <point x="23.01754379272461" y="596.0" type="line"/>
+      <point x="23.01754379272461" y="524.0" type="line"/>
+      <point x="177.01754760742188" y="524.0" type="line"/>
+      <point x="177.01754760742188" y="36.0" type="line"/>
+      <point x="23.01754379272461" y="36.0" type="line"/>
+      <point x="23.01754379272461" y="-36.0" type="line"/>
     </contour>
   </outline>
 </glyph>
