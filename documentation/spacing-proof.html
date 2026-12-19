@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ktav Ivri — spacing proof</title>
+<style>
+  :root { --ink: #2b2118; --paper: #f6f1e7; --muted: #8a7b68; --rule: #e2d8c6; --flag: #b3541e; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 160px; }
+  h1 { font-weight: 600; font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+       color: var(--muted); margin: 36px 0 10px; font-weight: 600; }
+  h3 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; }
+  p.lead, .note { color: var(--muted); }
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--paper); padding: 10px 0;
+         border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .bar label { color: var(--muted); }
+  .bar select, .bar input { font: inherit; }
+  .box { direction: rtl; background: #fffdf8; border: 1px solid var(--rule); border-radius: 6px;
+         padding: 14px 20px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .box .src { direction: rtl; font: 14px/1.4 serif; color: var(--muted); margin-top: 6px; }
+  .size-tag { direction: ltr; font: 11px system-ui; color: var(--muted); }
+  .pairs { font-size: 40px; line-height: 1.5; }
+  .pairs .row { margin-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .pairs .lbl { font: 13px serif; color: var(--muted); display: inline-block; width: 28px; }
+  .flag { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .flag .sel { font: 18px serif; direction: rtl; min-width: 120px; }
+  .flag button { font: inherit; padding: 3px 10px; border: 1px solid var(--rule);
+                 border-radius: 5px; background: #fff; cursor: pointer; }
+  .flag button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #list { flex-basis: 100%; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  #list li { background: #fffdf8; border: 1px solid var(--rule); border-radius: 12px; padding: 0 8px; font-size: 13px; }
+  #list li .p { font: 16px serif; }
+  #list li .x { color: var(--muted); cursor: pointer; margin-left: 4px; }
+  .hint { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ktav Ivri — spacing proof</h1>
+  <p class="lead">Read the texts at each size and look for letters that sit too close together or too far apart.
+     To flag a pair, <b>select the two letters</b> with the mouse and press <b>Too tight</b> or <b>Too loose</b> in the bar at the top.
+     When you're done, press <b>Copy notes</b> and paste them into the chat.</p>
+
+  <div class="bar">
+    <label>Font
+      <select id="font">
+        <option value="Ktav Ivri Cursive">Ktav Ivri Cursive</option>
+        <option value="Ktav Ivri">Ktav Ivri</option>
+      </select></label>
+    <label><input type="checkbox" id="sep"> Word dividers (𐤟) instead of spaces, as on Siloam</label>
+    <label><input type="checkbox" id="showsrc" checked> Show square-script text</label>
+    <span class="flag">
+      <span class="sel" id="sel"><span class="hint">select two letters to flag…</span></span>
+      <button id="tight">Too tight</button><button id="loose">Too loose</button>
+      <button class="primary" id="copy">Copy notes (<span id="count">0</span>)</button>
+      <button id="clear">Clear</button><span class="hint" id="copied"></span>
+    </span>
+    <ul id="list"></ul>
+  </div>
+
+  <h2>Running text at four sizes</h2>
+  <div id="texts"></div>
+
+  <h2>Every pair</h2>
+  <p class="note">Each row pairs one letter (left label) with every letter of the alphabet, in both orders.
+     Look for gaps that stand out from the rhythm of the row.</p>
+  <div class="box pairs" id="pairs"></div>
+
+  <h2>Each letter between ḥet and ʿayin</h2>
+  <p class="note">Straight (ḥet) and round (ʿayin) neighbours: the space on both sides of each letter should look alike.</p>
+  <div class="box pairs" id="controls"></div>
+</main>
+
+<script>
+  for (const [family, file] of [["Ktav Ivri", "KtavIvri-Regular.ttf"],
+                                ["Ktav Ivri Cursive", "KtavIvriCursive-Regular.ttf"]]) {
+    new FontFace(family, `url(../fonts/ttf/${file}?t=${Date.now()})`).load().then(f => document.fonts.add(f));
+  }
+  const HEB = "אבגדהוזחטיכלמנסעפצקרשת";
+  const FINALS = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+  const SEP = "\u{1091F}";
+  const toPaleo = s => [...s].map(ch => {
+    if (FINALS[ch]) ch = FINALS[ch];
+    const i = HEB.indexOf(ch);
+    return i >= 0 ? String.fromCodePoint(0x10900 + i) : ch;
+  }).join("");
+  const toHeb = s => [...s].map(ch => {
+    const cp = ch.codePointAt(0);
+    return cp >= 0x10900 && cp <= 0x10915 ? HEB[cp - 0x10900] : (ch === SEP ? "·" : ch);
+  }).join("");
+
+  // Consonantal texts (public domain).
+  const TEXTS = [
+    ["Siloam inscription (c. 700 BCE)",
+     "הנקבה וזה היה דבר הנקבה בעוד הגרזן אש אל רעו ובעוד שלש אמת להנקב קל אש קרא אל רעו כי הית זדה בצר מימן ומשמאל ובים הנקבה הכו החצבם אש לקרת רעו גרזן על גרזן וילכו המים מן המוצא אל הברכה במאתים ואלף אמה ומאת אמה היה גבה הצר על ראש החצבם"],
+    ["Priestly blessing (Numbers 6:24–26, also on the Ketef Hinnom amulets)",
+     "יברכך יהוה וישמרך יאר יהוה פניו אליך ויחנך ישא יהוה פניו אליך וישם לך שלום"],
+    ["Genesis 1:1–5",
+     "בראשית ברא אלהים את השמים ואת הארץ והארץ היתה תהו ובהו וחשך על פני תהום ורוח אלהים מרחפת על פני המים ויאמר אלהים יהי אור ויהי אור וירא אלהים את האור כי טוב ויבדל אלהים בין האור ובין החשך ויקרא אלהים לאור יום ולחשך קרא לילה ויהי ערב ויהי בקר יום אחד"],
+    ["Deuteronomy 6:4–7",
+     "שמע ישראל יהוה אלהינו יהוה אחד ואהבת את יהוה אלהיך בכל לבבך ובכל נפשך ובכל מאדך והיו הדברים האלה אשר אנכי מצוך היום על לבבך ושננתם לבניך ודברת בם בשבתך בביתך ובלכתך בדרך ובשכבך ובקומך"],
+  ];
+  const SIZES = [96, 48, 28, 18];
+
+  const fontSel = document.getElementById("font"), sepBox = document.getElementById("sep"),
+        srcBox = document.getElementById("showsrc");
+  function build() {
+    const fam = `"${fontSel.value}"`;
+    const out = document.getElementById("texts"); out.innerHTML = "";
+    for (const [title, heb] of TEXTS) {
+      const h = document.createElement("h3"); h.textContent = title; out.appendChild(h);
+      let pal = toPaleo(heb);
+      if (sepBox.checked) pal = pal.split(" ").join(SEP);
+      for (const size of SIZES) {
+        if (size === 96 && heb.length > 90) continue;      // long texts: skip the poster size
+        const box = document.createElement("div"); box.className = "box";
+        box.innerHTML = `<div class="size-tag">${size}px</div>`;
+        const t = document.createElement("div");
+        t.style.font = `${size}px/1.55 ${fam}`; t.textContent = pal; box.appendChild(t);
+        if (srcBox.checked && size === SIZES[SIZES.length - 1]) {
+          const s = document.createElement("div"); s.className = "src"; s.textContent = heb; box.appendChild(s);
+        }
+        out.appendChild(box);
+      }
+    }
+    // pairs: for letter a, "a b a c a d ... a" covers ab and ba for every b
+    const pairs = document.getElementById("pairs"); pairs.innerHTML = ""; pairs.style.fontFamily = fam;
+    const controls = document.getElementById("controls"); controls.innerHTML = ""; controls.style.fontFamily = fam;
+    for (const a of HEB) {
+      const row = document.createElement("div"); row.className = "row";
+      row.innerHTML = `<span class="lbl">${a}</span>`;
+      const t = document.createElement("span");
+      t.textContent = toPaleo(a + [...HEB].map(b => b + a).join(""));
+      row.appendChild(t); pairs.appendChild(row);
+    }
+    for (const c of ["ח", "ע"]) {
+      const row = document.createElement("div"); row.className = "row";
+      row.innerHTML = `<span class="lbl">${c}</span>`;
+      const t = document.createElement("span");
+      t.textContent = toPaleo(c + c + [...HEB].map(x => x + c + c).join(""));
+      row.appendChild(t); controls.appendChild(row);
+    }
+  }
+  for (const el of [fontSel, sepBox, srcBox]) el.addEventListener("change", build);
+  build();
+
+  // ---- flagging ----
+  const KEY = "ktavivri-spacing-flags";
+  let flags = JSON.parse(localStorage.getItem(KEY) || "[]");
+  let current = "";
+  const selEl = document.getElementById("sel"), list = document.getElementById("list");
+  function letters(s) { return [...s].filter(ch => { const cp = ch.codePointAt(0); return cp >= 0x10900 && cp <= 0x10915; }); }
+  document.addEventListener("selectionchange", () => {
+    const s = window.getSelection().toString();
+    const l = letters(s);
+    if (l.length === 2 && !/\s/.test(s.trim())) {
+      current = toHeb(l.join(""));
+      selEl.innerHTML = `<span style="font-family:'${fontSel.value}';font-size:28px">${l.join("")}</span> &nbsp; ${current}`;
+    }
+  });
+  function save() { localStorage.setItem(KEY, JSON.stringify(flags)); show(); }
+  const countEl = document.getElementById("count");
+  function show() {
+    list.innerHTML = ""; countEl.textContent = flags.length;
+    flags.forEach((f, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="p">${f.pair}</span> ${f.verdict} · ${f.font === "Ktav Ivri" ? "formal" : "cursive"}<span class="x" data-i="${i}">✕</span>`;
+      list.appendChild(li);
+    });
+  }
+  list.addEventListener("click", e => { if (e.target.dataset.i) { flags.splice(+e.target.dataset.i, 1); save(); } });
+  function flag(verdict) {
+    if (!current) return;
+    flags.push({ pair: current, verdict, font: fontSel.value }); save();
+  }
+  document.getElementById("tight").onclick = () => flag("too tight");
+  document.getElementById("loose").onclick = () => flag("too loose");
+  document.getElementById("clear").onclick = () => { if (confirm("Clear all flags?")) { flags = []; save(); } };
+  document.getElementById("copy").onclick = async () => {
+    const text = "Spacing notes (pairs in reading order, right to left):\n" +
+      flags.map(f => `${f.pair}  ${f.verdict}  (${f.font})`).join("\n");
+    await navigator.clipboard.writeText(text);
+    document.getElementById("copied").textContent = " copied";
+  };
+  show();
+</script>
+</body>
+</html>
