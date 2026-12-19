@@ -9,11 +9,18 @@ museums and publishers.
 
 - **Siloam inscription** (Hezekiah's tunnel, Jerusalem, c. 700 BCE), Istanbul Archaeology Museums.
 
+  The letters hang from a top line: the small ʿayin and the word dividers sit at the top of the
+  line, and long strokes drop below it. Ktav Ivri keeps this.
+
 ## Cursive style (Ktav Ivri Cursive)
 
 - **Lachish letters** (Tell ed-Duweir ostraca, early 6th century BCE), in particular Letters III and IV.
   British Museum and Israel Museum.
 - **Arad ostraca** (Eliashib archive, c. 600 BCE), including Arad 16. Israel Museum / Israel Antiquities Authority.
+
+  The pen model comes from Letters III and IV: heavy main strokes, light flicked bars, a heavier
+  touch-down. Here the small ʿayin sits low, near the baseline (Letter III, line 1), and the
+  cursive follows that.
 
 ## Further reading
 
