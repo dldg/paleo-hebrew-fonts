@@ -140,10 +140,13 @@ LETTERS = {
 # reuse the formal skeleton and get the pen treatment (slant, taper, curves).
 # Modelled on the Lachish letters and the cursive forms in Wikipedia's table.
 CURSIVE = {
+    "alep":  [L((340, BODY + 20), (290, -40)),                                 # Lachish III l.2-3: a stem crossed
+              L((580, 520), (130, 380), w="light"),                            # by two parallel bars
+              L((580, 330), (150, 190), w="light")],
     "bet":   [LOOP((440, BODY), (190, 460), (220, 250), (440, 260), r=70),     # "9", tail sweeps left
               L((440, BODY), (410, 180), (170, -210), r=120)],                 # Lachish III: tail runs diagonally down-left
-    "gimel": [L((390, BODY), (400, -20)),                                     # stem, top down
-              L((395, BODY), (170, 340), w="light")],                          # arm flicked down-left
+    "gimel": [L((390, BODY), (400, -20)),                                     # Lachish III l.2: stem, top down,
+              L((395, BODY), (130, 490), w="main")],                           # and a heavy arm, nearly flat
     "dalet": [LOOP((440, BODY), (170, 400), (440, 260), r=60),
               L((440, BODY), (460, 60))],
     "he":    [L((470, BODY + 10), (485, -40)),                               # Lachish III: short stem,
@@ -160,9 +163,10 @@ CURSIVE = {
     "kaf":   [L((480, BODY), (300, 230), (110, DESC + 40), r=90),              # Lachish III: a "y": right arm runs
               L((190, BODY - 30), (300, 230))],                                # on into the long tail
     "lamed": [L((440, ASC), (190, 120), (230, 20), (470, 70), r=110)],         # tall stroke, curls right
-    "mem":   [L((80, 500), (170, 220), (260, BODY), (350, 220), (450, BODY), r=60),
-              L((450, BODY), (440, 100), (320, DESC + 20), r=200)],
-    "nun":   [L((160, BODY), (240, 200), (430, 400), (260, DESC + 40), r=90)],
+    "mem":   [L((180, 500), (250, 230), (320, BODY), (390, 230), (460, BODY), r=50),  # Lachish III l.2: a "g":
+              L((460, BODY), (420, 200), (150, DESC + 20), r=120)],            # small zigzag head, diagonal tail
+    "nun":   [L((360, BODY - 70), (420, BODY), (470, 480), (140, DESC + 40), r=60)],  # Lachish III l.2: a small hook turning
+                                                                                # into a long diagonal
     "ain":   [OVAL(310, 115, 200, 115)],                                       # Lachish III: a flat oval on the baseline
     "pe":    [L((150, 330), (270, BODY), (440, 400), (240, DESC + 60), r=150)],
     "sade":  [L((160, BODY), (200, 60), (130, DESC + 40), r=150),
@@ -170,8 +174,8 @@ CURSIVE = {
     "rosh":  [LOOP((440, BODY), (180, 450), (210, 250), (440, 260), r=70),
               L((440, BODY), (430, -40), (360, -220), r=150)],
     "shin":  [L((60, 320), (190, 20), (330, 260), (470, 20), (600, 320), r=60)],  # Lachish III: low and wide
-    "tau":   [L((110, 360), (530, 400)),                                       # leaning cross
-              L((400, BODY), (240, -60))],
+    "tau":   [L((560, 460), (120, 250), w="main"),                             # Lachish III l.3: a leaning "x" in
+              L((330, BODY), (370, 70))],                                      # the body: long stroke, short heavy one
 }
 
 # Numerals and punctuation of the Phoenician block (all in the body zone).
