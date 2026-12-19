@@ -92,7 +92,7 @@ LETTERS = {
     # name: (codepoint, [strokes])                                     zone
     "alep":  (0x10900, [L((520, BODY), (100, 340), (520, 120)),         # short
                         L((330, BODY), (330, -60))]),
-    "bet":   (0x10901, [L((450, 290), (140, 420), (450, BODY), (450, -200), (150, -200))]),  # desc, foot left
+    "bet":   (0x10901, [L((450, 210), (140, 390), (450, BODY), (450, -200), (150, -200))]),  # desc, foot left
     "gimel": (0x10902, [L((120, 330), (410, BODY), (410, 0))]),         # body
     "dalet": (0x10903, [L((450, 90), (120, 320), (450, BODY), (450, 20))]),  # body
     "he":    (0x10904, [L((130, BODY), (470, BODY), (470, -40)),        # body (+ stem)
@@ -116,19 +116,19 @@ LETTERS = {
     "kaf":   (0x1090A, [L((470, BODY), (470, DESC + 40)),               # desc
                         L((160, BODY), (470, 290), (180, 80))]),
     "lamed": (0x1090B, [L((470, ASC), (140, 20), (480, 20))]),          # asc
-    "mem":   (0x1090C, [L((80, BODY), (170, 360), (260, BODY), (350, 360), (450, BODY),  # desc
+    "mem":   (0x1090C, [L((80, BODY), (170, 220), (260, BODY), (350, 220), (450, BODY),  # desc
                           (450, DESC + 40))]),
-    "nun":   (0x1090D, [L((150, BODY), (200, 330), (430, 440), (430, DESC + 40))]),  # desc
+    "nun":   (0x1090D, [L((150, BODY), (210, 190), (430, 400), (430, DESC + 40))]),  # desc
     "semk":  (0x1090E, [L((320, BODY), (320, -200)),                    # short/desc
                         L((120, BODY), (520, BODY)),
                         L((120, 370), (520, 370)),
                         L((120, 180), (520, 180))]),
     "ain":   (0x1090F, [C(320, BODY - 195, 195)]),                      # body: hangs from the top line
-    "pe":    (0x10910, [L((130, 400), (300, BODY), (480, 400), (260, DESC + 60), r=170)]),  # desc
-    "sade":  (0x10911, [L((190, DESC + 40), (150, BODY), (290, 360), (380, BODY), (510, 400))]),  # desc
+    "pe":    (0x10910, [L((120, 290), (300, BODY), (480, 320), (260, DESC + 60), r=170)]),  # desc
+    "sade":  (0x10911, [L((190, DESC + 40), (150, BODY), (290, 250), (380, BODY), (510, 300))]),  # desc
     "qof":   (0x10912, [C(320, 400, 160),                               # desc
                         L((320, BODY), (320, DESC + 20))]),
-    "rosh":  (0x10913, [L((450, 280), (130, 420), (450, BODY), (450, -200))]),  # desc, straight stem
+    "rosh":  (0x10913, [L((450, 210), (130, 390), (450, BODY), (450, -200))]),  # desc, straight stem
     "shin":  (0x10914, [L((70, BODY), (190, 30), (320, 400), (450, 30), (570, BODY))]),  # body
     "tau":   (0x10915, [L((120, BODY), (520, 0)),                       # body
                         L((520, BODY), (120, 0))]),
@@ -139,7 +139,7 @@ LETTERS = {
 # reuse the formal skeleton and get the pen treatment (slant, taper, curves).
 # Modelled on the Lachish letters and the cursive forms in Wikipedia's table.
 CURSIVE = {
-    "bet":   [LOOP((440, BODY), (190, 480), (230, 330), (440, 340), r=70),     # "9", tail sweeps left
+    "bet":   [LOOP((440, BODY), (190, 460), (220, 250), (440, 260), r=70),     # "9", tail sweeps left
               L((440, BODY), (430, 0), (220, -220), r=160)],
     "gimel": [L((170, 340), (390, BODY), (400, -20), r=60)],
     "dalet": [LOOP((440, BODY), (170, 400), (440, 260), r=60),
@@ -158,14 +158,14 @@ CURSIVE = {
     "kaf":   [L((470, BODY), (450, 100), (330, DESC + 20), r=200),             # long tail sweeping left
               L((160, BODY), (450, 300), (190, 90))],
     "lamed": [L((440, ASC), (190, 120), (230, 20), (470, 70), r=110)],         # tall stroke, curls right
-    "mem":   [L((80, 500), (170, 340), (260, BODY), (350, 340), (450, BODY), r=60),
+    "mem":   [L((80, 500), (170, 220), (260, BODY), (350, 220), (450, BODY), r=60),
               L((450, BODY), (440, 100), (320, DESC + 20), r=200)],
-    "nun":   [L((160, BODY), (230, 360), (430, 460), (260, DESC + 40), r=90)],
-    "ain":   [C(320, BODY - 180, 180)],                                        # hangs from the top line
-    "pe":    [L((150, 420), (270, BODY), (440, 480), (240, DESC + 60), r=150)],
+    "nun":   [L((160, BODY), (240, 200), (430, 400), (260, DESC + 40), r=90)],
+    "ain":   [C(320, 165, 165)],                                               # Lachish III: small, sits on the baseline
+    "pe":    [L((150, 330), (270, BODY), (440, 400), (240, DESC + 60), r=150)],
     "sade":  [L((160, BODY), (200, 60), (130, DESC + 40), r=150),
-              L((160, BODY), (290, 360), (380, BODY), (500, 420))],
-    "rosh":  [LOOP((440, BODY), (180, 470), (220, 320), (440, 330), r=70),
+              L((160, BODY), (290, 250), (380, BODY), (500, 320))],
+    "rosh":  [LOOP((440, BODY), (180, 450), (210, 250), (440, 260), r=70),
               L((440, BODY), (430, -40), (360, -220), r=150)],
     "shin":  [L((80, BODY), (180, 30), (320, 400), (450, 30), (560, BODY), r=50)],
     "tau":   [L((110, 360), (530, 400)),                                       # leaning cross
