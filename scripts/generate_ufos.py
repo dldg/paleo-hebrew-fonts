@@ -32,6 +32,8 @@ import pathops
 import ufoLib2
 from fontTools.pens.cu2quPen import Cu2QuPen
 
+from fitcurves import fit_path
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
 
@@ -314,6 +316,7 @@ def even_stroke(segs, closed, width):
 # to a blunt end, Letter IV is finer and lets them taper. We take the middle
 # way (MAIN_EXIT) and a moderate overall weight, for readability.
 # A stroke is LIGHT if marked w="light", or if it is shorter than LIGHT_MAX.
+FIT_TOLERANCE = 1.5      # max distance (font units) between fitted and exact outline
 LIGHT_MAX = 400.0
 LIGHT_RATIO = 0.55        # light stroke width / main stroke width
 DIRECTION_THIN = 0.85     # width of a horizontal stroke vs. a vertical one
@@ -417,7 +420,7 @@ def outline(strokes, style):
             continue
         elif kind == "circle":
             cx, cy, rad = args
-            n = 48
+            n = max(48, int(2 * math.pi * rad / 6))  # fine enough to read as round
             ring = [sk((cx + rad * math.cos(2 * math.pi * i / n),
                         cy + rad * math.sin(2 * math.pi * i / n))) for i in range(n)]
             segs = centerline(ring, True, 0)
@@ -437,13 +440,18 @@ def outline(strokes, style):
     return result
 
 
-def place(glyph, path):
-    """Draw path into glyph with fixed sidebearings; all-quadratic output."""
+def place(glyph, path, fit=False):
+    """Draw path into glyph with fixed sidebearings; all-quadratic output.
+    With fit, dense outlines (the cursive pen) are refitted with few curves."""
     xmin, _, xmax, _ = path.bounds
     dx = SIDEBEARING - xmin
     moved = pathops.Path()
     path.draw(_Offset(moved.getPen(), dx))
-    moved.draw(Cu2QuPen(glyph.getPen(), max_err=1.0, reverse_direction=False))
+    out = Cu2QuPen(glyph.getPen(), max_err=1.0, reverse_direction=False)
+    if fit:
+        fit_path(moved.draw, out, err=FIT_TOLERANCE)
+    else:
+        moved.draw(out)
     glyph.width = round(xmax - xmin + 2 * SIDEBEARING)
 
 
@@ -544,7 +552,7 @@ def build(style_key, style, force):
             strokes = style["overrides"].get(name, strokes)
             g = font.newGlyph(name)
             g.unicodes = [cp]
-            place(g, outline(strokes, style))
+            place(g, outline(strokes, style), fit=style["pen"] == "brush")
             order.append(name)
             psnames[name] = f"u{cp:05X}"
 
