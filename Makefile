@@ -37,7 +37,12 @@ fonts/webfonts/%-Regular.woff2: fonts/ttf/%-Regular.ttf
 
 KEYBOARD := $(foreach f,$(FAMILIES),fonts/keyboard/$(f)Keyboard-Regular.ttf)
 
-keyboard: build $(KEYBOARD)
+PROFILE  := fonts/keyboard/KtavIvriKeyboardFonts.mobileconfig
+
+keyboard: build $(KEYBOARD) $(PROFILE)
+
+$(PROFILE): $(KEYBOARD) scripts/make_font_profile.py
+	$(PY) scripts/make_font_profile.py $@ $(KEYBOARD)
 
 fonts/keyboard/%Keyboard-Regular.ttf: fonts/ttf/%-Regular.ttf scripts/make_keyboard_fonts.py
 	$(PY) scripts/make_keyboard_fonts.py $<

@@ -38,6 +38,13 @@ They are a convenience, not part of the Google Fonts submission: Unicode encodes
 in the Phoenician block, and Hebrew text set in these fonts no longer looks like Hebrew to
 anyone who did not choose them. They are rebuilt with `make keyboard`.
 
+- **Mac:** double-click each `.ttf` and click Install in Font Book.
+- **iPhone / iPad:** iOS does not open a `.ttf` from AirDrop. AirDrop
+  `KtavIvriKeyboardFonts.mobileconfig` instead, then open Settings → Profile Downloaded →
+  Install. The profile holds only the two fonts (iOS marks it "Not Verified" because it is
+  unsigned); remove it in Settings → General → VPN & Device Management. The fonts work in apps
+  that let you choose a font, such as Pages, Keynote and Word.
+
 ## Building
 
 Everything uses open-source tools ([fontmake](https://github.com/googlefonts/fontmake),
