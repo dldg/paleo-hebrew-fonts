@@ -53,7 +53,9 @@ hand-editing the UFOs, stop running `make drafts`**: it overwrites the sources.
 
 ## Road to Google Fonts
 
-See the [Google Fonts guide](https://googlefonts.github.io/gf-guide/). Remaining items:
+See the [Google Fonts guide](https://googlefonts.github.io/gf-guide/). Pre-submission questions
+(Latin coverage, encoding, one family or two) are open in
+[google/fonts#11776](https://github.com/google/fonts/issues/11776). Remaining items:
 
 - [ ] Review and redraw every letter against the primary sources
 - [ ] Decide on Latin support: FontBakery's `glyph_coverage` / `render_own_name` checks expect
@@ -61,7 +63,9 @@ See the [Google Fonts guide](https://googlefonts.github.io/gf-guide/). Remaining
       Noto Sans Phoenician) or design a companion Latin
 - [ ] Kerning and spacing review
 - [ ] Bump the version to 1.000 for the first release (`version_format` check)
-- [ ] Publish this repository on GitHub, sign the Google CLA
+- [x] Publish this repository on GitHub
+- [x] Ask Google Fonts the pre-submission questions ([#11776](https://github.com/google/fonts/issues/11776))
+- [ ] Sign the Google CLA
 - [ ] Submit to google/fonts (pull request adding `ofl/ktavivri/` and `ofl/ktavivricursive/`)
 
 ## License
